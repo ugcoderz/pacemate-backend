@@ -8,7 +8,19 @@ from google.genai import types
 
 # 1. Initialize the Web Server
 app = FastAPI(title="EduTech Story AI API")
+# --- ADD THIS ENTIRE BLOCK RIGHT HERE ---
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows any device or website to talk to your backend
+    allow_credentials=True,
+    allow_methods=["*"],  # Allows all actions (like POST requests)
+    allow_headers=["*"],
+)
+# ----------------------------------------
 
+# Your existing routes (@app.post("/upload-pdf") etc.) continue below...
+# CRITICAL FOR HACKATHONS: This allows your frontend teammate's website 
+# to talk to your backend server without getting blocked by browser security.
 # CRITICAL FOR HACKATHONS: This allows your frontend teammate's website 
 # to talk to your backend server without getting blocked by browser security.
 app.add_middleware(
