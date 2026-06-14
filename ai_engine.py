@@ -6,7 +6,7 @@ from google.genai import types
 # It will automatically look for an environment variable named GEMINI_API_KEY
 client = genai.Client()
 
-def convert_study_material_to_story(extracted_text: str) -> str:
+def convert_study_material_to_story(sample_ppt_notes: str, extracted_text: str = "") -> str:
     """
     Takes textbook/PPT text and forces Gemini to output a narrative text adventure.
     """
@@ -32,7 +32,7 @@ def convert_study_material_to_story(extracted_text: str) -> str:
         temperature=0.7, # Adds a touch of creative flair to the story
     )
     
-    prompt = f"Here is the study material to transform into Chapter 1:\n\n{extracted_text}"
+    prompt = f"Here is the study material to transform into Chapter 1:\n\n{sample_ppt_notes}\n\nAdditional context: {extracted_text}"
     
     print("🔮 Weaving the educational narrative...")
     
@@ -57,7 +57,7 @@ if __name__ == "__main__":
     """
     
     # Run the function
-    generated_adventure = convert_study_material_to_story(sample_ppt_notes)
+    generated_adventure = convert_study_material_to_story(sample_ppt_notes, "")
     
     print("\n--- AI GENERATED STORY RESULT ---\n")
     print(generated_adventure)
